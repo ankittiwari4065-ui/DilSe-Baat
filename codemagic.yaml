@@ -9,18 +9,14 @@ environment:
   java: 17
 
 scripts:
-  - name: Get Flutter packages
-    script: |
-      flutter pub get
+  - name: Install dependencies
+    script: flutter pub get
 
-  - name: Check Flutter code
-    script: |
-      flutter analyze --no-pub || true
+  - name: Analyze Flutter project
+    script: flutter analyze --no-pub || true
 
-  - name: Build Android Release APK
-    script: |
-      flutter build apk --release --no-tree-shake-icons
+  - name: Build Release APK
+    script: flutter build apk --release --no-tree-shake-icons
 
 artifacts:
   - build/app/outputs/flutter-apk/app-release.apk
-  - build/app/outputs/flutter-apk/*.apk
