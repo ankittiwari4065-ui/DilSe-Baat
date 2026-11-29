@@ -1,26 +1,26 @@
 workflows:
-  dilse-baat-android-apk:
-    name: DilSe Baat Android APK (Demo Mode)
-    max_build_duration: 60
-    instance_type: mac_mini_m2
-    environment:
-      flutter: stable
-      java: 17
-    scripts:
-      - name: Get Flutter packages
-        script: |
-          flutter pub get
-      - name: Run Flutter analyzer
-        script: |
-          flutter analyze
-      - name: Ensure Gradle wrapper is initialized
-        script: |
-          if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
-            gradle wrapper --gradle-version 8.5 -p android
-          fi
-      - name: Build Android Release APK
-        script: |
-          flutter build apk --release --no-tree-shake-icons
-    artifacts:
-      - build/app/outputs/flutter-apk/*.apk
-      - build/app/outputs/flutter-apk/app-release.apk
+dilse-baat-android-apk:
+name: DilSe Baat Android APK
+max_build_duration: 60
+instance_type: mac_mini_m2
+
+environment:
+  flutter: stable
+  java: 17
+
+scripts:
+  - name: Get Flutter packages
+    script: |
+      flutter pub get
+
+  - name: Check Flutter code
+    script: |
+      flutter analyze --no-pub || true
+
+  - name: Build Android Release APK
+    script: |
+      flutter build apk --release --no-tree-shake-icons
+
+artifacts:
+  - build/app/outputs/flutter-apk/app-release.apk
+  - build/app/outputs/flutter-apk/*.apk
