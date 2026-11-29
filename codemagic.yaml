@@ -9,6 +9,11 @@ workflows:
       java: 17
 
     scripts:
+      - name: Check Flutter and Java Version
+        script: |
+          flutter --version
+          java -version
+
       - name: Install dependencies
         script: flutter pub get
 
