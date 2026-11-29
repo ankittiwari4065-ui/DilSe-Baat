@@ -5,14 +5,17 @@ workflows:
     instance_type: mac_mini_m2
 
     environment:
-      flutter: stable
+      flutter: 3.29.3
       java: 17
 
     scripts:
-      - name: Check Flutter and Java Version
+      - name: Check Versions
         script: |
           flutter --version
           java -version
+          cd android
+          ./gradlew --version
+          cd ..
 
       - name: Install dependencies
         script: flutter pub get
