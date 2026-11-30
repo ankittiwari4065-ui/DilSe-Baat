@@ -1,4 +1,5 @@
-# Miscellaneous
+Miscellaneous
+
 *.class
 *.log
 *.pyc
@@ -6,22 +7,24 @@
 .DS_Store
 .atom/
 .buildlog/
-.history
+.history/
 .svn/
 migrate_working_dir/
 
-# IntelliJ related
+IntelliJ / Android Studio
+
 *.iml
 *.ipr
 *.iws
 .idea/
 
-# Visual Studio Code
+Visual Studio Code
+
 .vscode/
 
-# Flutter/Dart/Pub related
+Flutter / Dart
+
 **/doc/api/
-**/ios/Flutter/.last_build_id
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -29,24 +32,30 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+**/ios/Flutter/.last_build_id
 
-# Android related
-**/android/**/gradle-wrapper.jar
-**/android/.gradle
+Android
+
+**/android/.gradle/
 **/android/captures/
-**/android/gradlew
-**/android/gradlew.bat
 **/android/local.properties
-**/android/**/GeneratedPluginRegistrant.java
+/android//GeneratedPluginRegistrant.java
 **/android/key.properties
 *.jks
 *.keystore
 
-# Local workspace / Node tooling (excluded from Flutter repo)
+Node / Local workspace
+
 node_modules/
 dist/
 public/
 coverage/
+
+Environment files
+
 .env*
 !.env.example
+
+Archives
+
 *.zip
