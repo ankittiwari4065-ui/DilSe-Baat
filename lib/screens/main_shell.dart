@@ -14,9 +14,9 @@ class MainShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appState = context.watch<AppState>();
-    final isAdmin = appState.currentUser?.role == UserRole.admin;
-    final unread = appState.totalUnreadMessages;
+    final state = context.watch<AppState>();
+    final isAdmin = state.currentUser?.role == UserRole.admin;
+    final unread = state.totalUnreadMessages;
 
     final screens = <Widget>[
       const HomeScreen(),
@@ -26,12 +26,12 @@ class MainShell extends StatelessWidget {
       if (isAdmin) const AdminDashboardScreen(),
     ];
 
-    final currentIndex =
-        appState.selectedTabIndex.clamp(0, screens.length - 1);
+    final index =
+        state.selectedTabIndex.clamp(0, screens.length - 1).toInt();
 
     return Scaffold(
       body: IndexedStack(
-        index: currentIndex,
+        index: index,
         children: screens,
       ),
       bottomNavigationBar: Container(
@@ -39,15 +39,15 @@ class MainShell extends StatelessWidget {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: AppColors.deepPurple.withOpacity(0.08),
+              color: AppColors.deepPurple.withValues(alpha: 0.08),
               blurRadius: 18,
               offset: const Offset(0, -4),
             ),
           ],
         ),
         child: NavigationBar(
-          selectedIndex: currentIndex,
-          onDestinationSelected: appState.setTabIndex,
+          selectedIndex: index,
+          onDestinationSelected: state.setTabIndex,
           destinations: [
             const NavigationDestination(
               icon: Icon(Icons.explore_outlined),
@@ -60,13 +60,11 @@ class MainShell extends StatelessWidget {
             NavigationDestination(
               icon: Badge(
                 isLabelVisible: unread > 0,
-                backgroundColor: AppColors.vibrantPink,
                 label: Text('$unread'),
                 child: const Icon(Icons.chat_bubble_outline_rounded),
               ),
               selectedIcon: Badge(
                 isLabelVisible: unread > 0,
-                backgroundColor: AppColors.vibrantPink,
                 label: Text('$unread'),
                 child: const Icon(
                   Icons.chat_bubble_rounded,
