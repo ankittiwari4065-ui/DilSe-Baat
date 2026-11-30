@@ -1,30 +1,30 @@
 workflows:
-dilse-baat-android-apk:
-name: DilSe Baat Android APK
-max_build_duration: 60
-instance_type: mac_mini_m2
+  dilse-baat-android-apk:
+    name: DilSe Baat Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
 
-environment:
-  flutter: 3.29.3
-  java: 17
+    environment:
+      flutter: 3.29.3
+      java: 17
 
-scripts:
-  - name: Check Versions
-    script: |
-      flutter --version
-      java -version
-      cd android
-      ./gradlew --version
-      cd ..
+    scripts:
+      - name: Check Versions
+        script: |
+          flutter --version
+          java -version
+          cd android
+          ./gradlew --version
+          cd ..
 
-  - name: Install dependencies
-    script: flutter pub get
+      - name: Install dependencies
+        script: flutter pub get
 
-  - name: Analyze Flutter project
-    script: flutter analyze --no-pub
+      - name: Analyze Flutter project
+        script: flutter analyze --no-pub
 
-  - name: Build Release APK
-    script: flutter build apk --release --no-tree-shake-icons
+      - name: Build Release APK
+        script: flutter build apk --release --no-tree-shake-icons
 
-artifacts:
-  - build/app/outputs/flutter-apk/app-release.apk
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
