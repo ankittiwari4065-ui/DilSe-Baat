@@ -2,6 +2,7 @@ plugins {
     id "com.android.application"
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
 }
 
 def localProperties = new Properties()
@@ -46,7 +47,6 @@ android {
 
     buildTypes {
         release {
-            // Uses debug signing config so CI/Codemagic release APK builds cleanly out of the box.
             signingConfig = signingConfigs.debug
             minifyEnabled = false
             shrinkResources = false
