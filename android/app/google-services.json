@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "440145968602",
+    "project_id": "dilse-baat-61cf9",
+    "storage_bucket": "dilse-baat-61cf9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:440145968602:android:c54acb22755b298eabd4e3",
+        "android_client_info": {
+          "package_name": "com.dilsebaat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpxsQR8YF4vljsgiauLRs82II1xT2wO-4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
