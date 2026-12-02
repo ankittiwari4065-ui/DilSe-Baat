@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../models/admin_models.dart';
 import '../models/host_model.dart';
 import '../models/message_model.dart';
@@ -57,31 +58,26 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void loginWithDemoOtp({
-    required String phone,
-    required String name,
-    UserRole role = UserRole.user,
-  }) {
-    final cleanName = name.trim().isEmpty
-        ? (role == UserRole.admin ? 'DilSe Admin' : 'Aarav Mehta')
-        : name.trim();
-    final cleanPhone = phone.trim().isEmpty ? '+91 98765 43210' : phone.trim();
+  void loginWithFirebaseUser({
+  required User firebaseUser,
+  required String name,
+}) {
+  _currentUser = DemoUser(
+    id: firebaseUser.uid,
+    name: name.trim().isEmpty ? 'DilSe User' : name.trim(),
+    phone: firebaseUser.phoneNumber ?? '',
+    city: 'India',
+    bio: 'Welcome to DilSe Baat.',
+    preferredLanguage: 'Hindi & English',
+    role: UserRole.user,
+    isVerified: firebaseUser.phoneNumber != null,
+    joinedAt: DateTime.now(),
+  );
 
-    _currentUser = DemoUser(
-      id: 'demo_user_01',
-      name: cleanName,
-      phone: cleanPhone,
-      city: 'Mumbai, IN',
-      bio: 'Here for warm, genuine conversations in Demo Mode.',
-      preferredLanguage: 'Hindi & English',
-      role: role,
-      isVerified: true,
-      joinedAt: DateTime.now().subtract(const Duration(days: 14)),
-    );
-    _isLoggedIn = true;
-    _selectedTabIndex = 0;
-    notifyListeners();
-  }
+  _isLoggedIn = true;
+  _selectedTabIndex = 0;
+  notifyListeners();
+}
 
   void switchRole(UserRole role) {
     if (_currentUser == null) return;
